@@ -20,3 +20,4 @@ Results:
 --------
 
 Initial Result - The brute force version sees a marginal increase in running time while the kd-tree version seems to have a much more drastic increase as input size is increased
+![initial result graph](images/initial_results.png)
