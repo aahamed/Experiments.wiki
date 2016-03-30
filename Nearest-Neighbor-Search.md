@@ -15,6 +15,54 @@ Control Flow:
 Here is the basic control flow of the nearest neighbor experiment (implemented in driver.py):
 ![control flow](images/control_flow_nn.png)
 
+Brute Force:
+------------
+
+Here is the basic logic behind the brute force nearest neighbor algorithm:
+1. Get the query point
+2. Caclulate the distance between query point and every other point in data set
+3. Keep track of the minimum distance and associated data point
+4. Store result (data point with minimum distance)
+
+These 4 steps are done by every thread in the GPU. Therefore the number of threads is equal to the number of query points.
+
+Here is the cuda code snippet:
+
+```
+/**
+* Kernel
+* Executed on GPU
+* Perform nearest neighbor search against data using queries
+*/
+__global__ void nn(Point *data, Point *queries, Point *result, int N)
+{
+  int global_id = blockDim.x * (gridDim.x * blockIdx.y + blockIdx.x) + threadIdx.x;
+  if (global_id < N)
+  {
+    Point qpoint = &qeries[global_id];
+    int min_i = 0;
+    float min_distance = distance(qpoint, &data[0]);
+    float t_distance = 0;
+    for(int i = 1; i < N; i++)
+    {
+      t_distance = distance(qpoint, &data[i]);
+      if(t_distance < min_distance)
+      {
+        min_distance = t_distance;
+        min_i = i;
+      }
+    }
+    result[global_id] = data[min_i];
+  }
+}
+
+```
+
+KD Tree:
+--------
+
+Coming soon...
+
 
 Results:
 --------
