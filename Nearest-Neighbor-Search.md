@@ -19,6 +19,7 @@ Brute Force:
 ------------
 
 Here is the basic logic behind the brute force nearest neighbor algorithm:
+
 1. Get the query point
 2. Caclulate the distance between query point and every other point in data set
 3. Keep track of the minimum distance and associated data point
