@@ -59,6 +59,11 @@ __global__ void nn(Point *data, Point *queries, Point *result, int N)
 
 ```
 
+### Verifying Correctness
+
+In order to verify the correctness of my brute force algorithm I compared the result of my algorithm
+against the result of the [ANN library](https://www.cs.umd.edu/~mount/ANN/) method: ANNkd_tree::annkSearch(...)
+
 KD Tree:
 --------
 
