@@ -40,20 +40,20 @@ __global__ void nn(Point *data, Point *queries, Point *result, int N)
   int global_id = blockDim.x * (gridDim.x * blockIdx.y + blockIdx.x) + threadIdx.x;
   if (global_id < N)
   {
-    Point qpoint = &qeries[global_id];
+    Point qpoint = &queries[global_id];  // get query point
     int min_i = 0;
     float min_distance = distance(qpoint, &data[0]);
     float t_distance = 0;
     for(int i = 1; i < N; i++)
     {
-      t_distance = distance(qpoint, &data[i]);
+      t_distance = distance(qpoint, &data[i]);  // find distance between query point and data point
       if(t_distance < min_distance)
       {
-        min_distance = t_distance;
+        min_distance = t_distance;  // keep track of minimum distance
         min_i = i;
       }
     }
-    result[global_id] = data[min_i];
+    result[global_id] = data[min_i];  // store result
   }
 }
 
